@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "java" "treesitter")
-(semantic/register-provider "java" "lsp")
-
 (when-let [dir (dyn :magma/plugin-dir)]
   (dofile (string dir "/task_parser.janet")))
 
@@ -19,8 +17,6 @@
             (option/set-local "indent-width" width))})
 
 # ── Formatting ───────────────────────────────────────────────────────────────
-
-(formatter/register "java" {:command "google-java-format" :args @["-"]})
 
 # ── Test detection (JUnit @Test) & run-gutter ────────────────────────────────
 
@@ -80,7 +76,7 @@
 
 (command/define "java-doctor"
   (fn [&]
-    (def tools ["java" "javac" "mvn" "gradle" "jdtls" "google-java-format"])
+    (def tools ["java" "javac" "mvn" "gradle"])
     (def parts @[])
     (each t tools
       (array/push parts (string t ":" (if (toolchain/find-extended t) "ok" "missing"))))
@@ -96,3 +92,5 @@
 # ── Frameworks ───────────────────────────────────────────────────────────────
 
 (framework/register {:id "spring" :name "Spring Boot" :kind "backend" :files [] :dep-file "pom.xml" :dep-keys ["spring-boot"]})
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))

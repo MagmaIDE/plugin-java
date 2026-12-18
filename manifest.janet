@@ -11,8 +11,6 @@
    :entry "main.janet"
    :languages ["java"]
    :extensions {"java" ["java"]}
-   :lsp {"java" {:markers ["pom.xml" "build.gradle" "build.gradle.kts" "settings.gradle" "settings.gradle.kts"]
-                 :single-file true}}
    :toolchains [{:id "java.maven"
                  :language "java"
                  :detect ["pom.xml"]
